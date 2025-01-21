@@ -15,6 +15,7 @@ OUTPUT_FILE := "output.log"
 # Test params
 
 RUN_ARGS := "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001-short-success"
+#RUN_ARGS := "/Users/md/dev/mmdemirbas/logmerge/examples/small"
 
 # Display this help message
 @help:
