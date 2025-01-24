@@ -41,7 +41,21 @@ var (
 	ExcludedLenientSuffixes = []string{}
 	IncludedLenientSuffixes = []string{".log", ".err", ".error", ".warn", ".warning", ".info", ".out", ".debug", ".trace"}
 
-	// TODO: Support source name aliasing (e.g. "console.log" -> "driver")
+	SourceNameAliases = map[string]string{
+		"192.0.2.240/democache/my-worker/myworker.INFO.20250115-172150.3239354":         "my-worker",
+		"192.0.2.240/democache/my-worker/myworker.INFO":                                 "my-worker",
+		"192.0.2.240/democache/my-worker/myworker.WARNING.20250115-172623.3239354":      "my-worker",
+		"192.0.2.240/democache/my-worker/myworker.WARNING":                              "my-worker",
+		"192.0.2.240/democache/my-worker/myworker.ERROR.20250115-172623.3239354":        "my-worker",
+		"192.0.2.240/democache/my-worker/myworker.ERROR":                                "my-worker",
+		"192.0.2.240/democache/check-worker-instance.log":                               "my-worker",
+		"192.0.2.240/democache/my-sidecar/my-sidecar.log":                               "my-sidecar",
+		"192.0.2.240/democache/check-sidecar-instance.log":                              "my-sidecar",
+		"192.0.2.240/democache/my-sidecar/my-sidecar-bg-task.log":                       "my-sidecar",
+		"192.0.2.240/democache/checkServiceHealthCheck.log":                             "my-health",
+		"192.0.2.240/yarn/nm/yarn-nodemanager-period-check.log":                         "yarn-nodemanager-period-check",
+		"192.0.2.240/yarn/nm/nodemanager-omm-20250107224846-pid340890-gc.log.0.current": "yarn-gc",
+	}
 )
 
 func main() {
