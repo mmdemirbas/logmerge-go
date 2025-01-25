@@ -1,6 +1,6 @@
-InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001-ANALYSIS"
+InputPath: "/Users/md/code/work/demo/remote-test/log/" # application_1700000000000_0001-ANALYSIS
 OutputPath: "/Users/md/dev/mmdemirbas/logmerge/out/output.log"
-LogPath: "/Users/md/dev/mmdemirbas/logmerge/log/99-add-MyTime-metrics-optimized.err"
+LogPath: "/Users/md/dev/mmdemirbas/logmerge/log/99-add-MyTime-metrics-optimized-3.err"
 
 DisableMetricsCollection: false
 EnableProfiling: false
