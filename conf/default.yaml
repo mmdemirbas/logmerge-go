@@ -1,11 +1,11 @@
 OutputFile: "/Users/md/dev/mmdemirbas/logmerge/out/output.log"
-LogFile: "/Users/md/dev/mmdemirbas/logmerge/log/122-panic-recovery-removed-0501.err"
+LogFile: "/Users/md/dev/mmdemirbas/logmerge/log/123-before-heap-optim.err"
 
 ProfilingEnabled: false
 
 ListFilesConfig:
-#  InputPath: "/Users/md/code/work/demo/remote-test/log/" # 8184
-  InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001-short-success" # 0501
+  InputPath: "/Users/md/code/work/demo/remote-test/log/" # 8184
+#  InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001-short-success" # 0501
 #  InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001" # 0320
 #  InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001-ANALYSIS" # 0070
 
@@ -42,9 +42,9 @@ ParseTimestampConfig:
 MergeConfig:
   MetricsTreeEnabled: true
 
-  WriteAliasPerBlock: true
+  WriteAliasPerBlock: false
   WriteAliasPerLine: false
-  WriteTimestampPerLine: true
+  WriteTimestampPerLine: false
 
   #MinTimestamp: "2025-01-17T13:12:41.434816Z"
   #MaxTimestamp: "2025-01-17T13:14:12.863Z"
