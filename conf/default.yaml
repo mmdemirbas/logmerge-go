@@ -9,10 +9,10 @@ ListFilesConfig:
 #  InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001" # 0320
 #  InputPath: "/Users/md/code/work/demo/remote-test/log/application_1700000000000_0001-ANALYSIS" # 0070
 
-  ExcludedStrictSuffixes: [ ".zip", ".tar", ".gz", ".rar", ".7z", ".tgz", ".bz2", ".tbz2", ".xz", ".txz" ]
-  IncludedStrictSuffixes: [ ]
-  ExcludedLenientSuffixes: [ ]
-  IncludedLenientSuffixes: [ ".log", ".err", ".error", ".warn", ".warning", ".info", ".out", ".debug", ".trace" ]
+  ExcludedSuffixes: [ ".zip", ".tar", ".gz", ".rar", ".7z", ".tgz", ".bz2", ".tbz2", ".xz", ".txz" ]
+  IncludedSuffixes: [ ]
+  ExcludedSubstrings: [ ]
+  IncludedSubstrings: [ ".log", ".err", ".error", ".warn", ".warning", ".info", ".out", ".debug", ".trace" ]
 
   FileAliases:
     "192.0.2.240/democache/my-worker/myworker.INFO.20250115-172150.3239354": "cc"
