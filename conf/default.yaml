@@ -7,17 +7,8 @@ ListFilesConfig:
   InputPaths:
     - "/Users/md/dev/mmdemirbas/logmerge-go/examples/application_1700000000000_0001"
 
+  IgnoreArchives: true
   IgnorePatterns:
-    - "*.zip"
-    - "*.tar"
-    - "*.gz"
-    - "*.rar"
-    - "*.7z"
-    - "*.tgz"
-    - "*.bz2"
-    - "*.tbz2"
-    - "*.xz"
-    - "*.txz"
 
   FileAliases:
     "192.0.2.240/democache/my-worker/myworker.INFO.20250115-172150.3239354": "cc"
