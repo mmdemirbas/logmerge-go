@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8f98"/>
+    </marker>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12.5px; }
+      .h { font-size: 16px; font-weight: 700; fill: #111827; }
+      .stage { font-size: 15px; font-weight: 700; fill: #111827; }
+      .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .body { fill: #374151; }
+      .cap { font-size: 12.5px; fill: #6b7280; }
+      .k { fill: #1f2937; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="40" y="44" class="h">How a merge runs</text>
+
+  <!-- stage 1: discover -->
+  <g transform="translate(40,70)">
+    <rect width="250" height="250" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+    <circle cx="24" cy="26" r="12" fill="#3b82f6"/><text x="24" y="30" class="num" text-anchor="middle">1</text>
+    <text x="44" y="31" class="stage">Discover</text>
+    <text x="16" y="62" class="body">Walk every path given.</text>
+    <text x="16" y="84" class="body">Apply <tspan class="mono">--exclude</tspan> globs, an</text>
+    <text x="16" y="102" class="body">ignore file, <tspan class="mono">--follow-symlinks</tspan>.</text>
+    <text x="16" y="130" class="body">Archives are opened in place:</text>
+    <text x="16" y="150" class="mono body">.gz .bz2 .xz .zip .tar .tgz…</text>
+    <text x="16" y="170" class="body">Each entry is a virtual file,</text>
+    <text x="16" y="188" class="mono body">archive.tar.gz!/app/x.log</text>
+    <text x="16" y="222" class="body">Aliases map names to labels:</text>
+    <text x="16" y="240" class="mono body">"*/worker/*.log" → worker</text>
+  </g>
+  <path d="M296 195 L 322 195" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- stage 2: prefetch -->
+  <g transform="translate(330,70)">
+    <rect width="250" height="250" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+    <circle cx="24" cy="26" r="12" fill="#3b82f6"/><text x="24" y="30" class="num" text-anchor="middle">2</text>
+    <text x="44" y="31" class="stage">Prefetch, in parallel</text>
+    <text x="16" y="62" class="body">One goroutine per file reads</text>
+    <text x="16" y="80" class="body">its first timestamp.</text>
+    <!-- mini goroutines -->
+    <g transform="translate(16,98)" class="mono">
+      <rect width="218" height="20" rx="4" fill="#dbeafe"/><text x="8" y="14" fill="#1e3a8a">auth.log      → 01:21:22.000</text>
+      <rect y="26" width="218" height="20" rx="4" fill="#dcfce7"/><text x="8" y="40" fill="#14532d">database.log  → 01:21:22.500</text>
+      <rect y="52" width="218" height="20" rx="4" fill="#ffedd5"/><text x="8" y="66" fill="#7c2d12">worker.log.gz → 01:21:21.900</text>
+      <rect y="78" width="218" height="20" rx="4" fill="#f3f4f6"/><text x="8" y="92" fill="#9ca3af">notes.txt     → (none) dropped</text>
+    </g>
+    <text x="16" y="222" class="body">Parsing state and counters live</text>
+    <text x="16" y="240" class="body">per file — no shared locks.</text>
+  </g>
+  <path d="M586 195 L 612 195" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- stage 3: merge -->
+  <g transform="translate(620,70)">
+    <rect width="250" height="250" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+    <circle cx="24" cy="26" r="12" fill="#3b82f6"/><text x="24" y="30" class="num" text-anchor="middle">3</text>
+    <text x="44" y="31" class="stage">Merge on a min-heap</text>
+    <text x="16" y="62" class="body">The heap holds one entry per</text>
+    <text x="16" y="80" class="body">file, keyed by its next line's time.</text>
+    <!-- heap drawing -->
+    <g transform="translate(125,120)">
+      <line x1="0" y1="0" x2="-44" y2="38" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="44" y2="38" stroke="#9ca3af" stroke-width="1.5"/>
+      <circle r="17" fill="#f97316"/><text y="4" class="mono" fill="#fff" text-anchor="middle">21.9</text>
+      <circle cx="-44" cy="38" r="17" fill="#3b82f6"/><text x="-44" y="42" class="mono" fill="#fff" text-anchor="middle">22.0</text>
+      <circle cx="44" cy="38" r="17" fill="#22c55e"/><text x="44" y="42" class="mono" fill="#fff" text-anchor="middle">22.5</text>
+    </g>
+    <text x="16" y="200" class="body">Pop the earliest file, stream its</text>
+    <text x="16" y="218" class="body">lines until one would overtake the</text>
+    <text x="16" y="236" class="body">heap's next time, then push back.</text>
+  </g>
+  <path d="M876 195 L 902 195" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- stage 4: format -->
+  <g transform="translate(910,70)">
+    <rect width="250" height="250" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+    <circle cx="24" cy="26" r="12" fill="#3b82f6"/><text x="24" y="30" class="num" text-anchor="middle">4</text>
+    <text x="44" y="31" class="stage">Format and write</text>
+    <text x="16" y="62" class="body">Per line, as asked:</text>
+    <text x="16" y="86" class="body"><tspan class="mono k">-t</tspan> normalised timestamp</text>
+    <text x="16" y="106" class="body"><tspan class="mono k">-s</tspan> strip the original one</text>
+    <text x="16" y="126" class="body"><tspan class="mono k">--write-level</tspan> level column</text>
+    <text x="16" y="146" class="body"><tspan class="mono k">-a</tspan> / <tspan class="mono k">-b</tspan> alias per line / block</text>
+    <text x="16" y="166" class="body"><tspan class="mono k">--since</tspan> / <tspan class="mono k">--until</tspan> window</text>
+    <text x="16" y="200" class="body">Buffered writes to stdout or</text>
+    <text x="16" y="218" class="body"><tspan class="mono k">-o file</tspan>; lines without a time</text>
+    <text x="16" y="236" class="body">follow their parent line.</text>
+  </g>
+
+  <!-- footer -->
+  <text x="40" y="360" class="cap">Why it is fast: the heap entry keeps the timestamp next to the file pointer (no pointer chasing per comparison); newline scanning</text>
+  <text x="40" y="378" class="cap">uses Go's vectorised <tspan class="mono">bytes.IndexAny</tspan>; timestamp parsing is branch-predictable straight-line code; the hot path allocates nothing;</text>
+  <text x="40" y="396" class="cap">release builds are profile-guided. On an M1 Max this is about 1 GB/s from disk.</text>
+</svg>
