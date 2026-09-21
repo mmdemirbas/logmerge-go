@@ -7,6 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/mmdemirbas/logmerge)](https://github.com/mmdemirbas/logmerge/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+[Documentation](https://mmdemirbas.github.io/logmerge/) ·
 [Releases](https://github.com/mmdemirbas/logmerge/releases) ·
 [Source](https://github.com/mmdemirbas/logmerge) ·
 [Project page](https://mdemirbas.com/en/projects/logmerge/)
