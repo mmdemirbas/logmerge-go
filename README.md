@@ -1,22 +1,45 @@
-# LogMerge: High-Performance Sequential Log Aggregator
+# LogMerge
+
+**Many log files in, one stream out — ordered by time, at about 1 GB/s.**
 
 [![CI](https://github.com/mmdemirbas/logmerge/actions/workflows/ci.yml/badge.svg)](https://github.com/mmdemirbas/logmerge/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/github/go-mod/go-version/mmdemirbas/logmerge)](https://go.dev/)
+[![Release](https://img.shields.io/github/v/release/mmdemirbas/logmerge)](https://github.com/mmdemirbas/logmerge/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-LogMerge is a specialized systems tool designed to merge multiple, massive log files into a single
-chronologically ordered stream. It is engineered for extreme throughput, leveraging modern CPU
-architectures and Go's concurrency primitives.
+[Releases](https://github.com/mmdemirbas/logmerge/releases) ·
+[Source](https://github.com/mmdemirbas/logmerge) ·
+[Project page](https://mdemirbas.com/en/projects/logmerge/)
 
-## ⚡ Quick Start
+![Three log files merged into one chronological stream](docs/merge.svg)
+
+A distributed job leaves its story scattered across driver logs, executor logs, sidecar logs,
+rotated files and `.gz` archives. Reading them one at a time means reconstructing the timeline
+in your head. LogMerge reads them all at once and writes the timeline: every line in
+timestamp order, each still traceable to the file it came from, stack traces still attached to
+the line that raised them.
+
+- **Point it at anything** — files, directories, globs; `.gz`, `.bz2`, `.xz`, `.zip` and
+  `.tar.*` are read in place, no extraction step
+- **Timestamps in many shapes** — ISO 8601, `ctime`, space-separated millis, with or without a
+  zone; normalised to one width on the way out
+- **Lines without a timestamp stay put** — stack traces and wrapped messages follow their parent
+  line instead of drifting to the top or the bottom
+- **Know where a line came from** — a per-line alias (`-a`) or a `--- file ---` header at each
+  switch (`-b`), with glob-to-name aliases for long paths
+- **Fast enough to not think about** — a min-heap merge with parallel prefetch, no allocation in
+  the hot path; about 1 GB/s from disk on an M1 Max
+
+## Quick start
 
 ```bash
-logmerge ./logs -o merged.log
+logmerge ./logs -o merged.log        # everything under ./logs, into one file
+logmerge -t -b /var/log/app1 /var/log/app2 | less   # normalised timestamps, file headers
 ```
 
-## 📦 Installation
+## Install
 
-**Pre-built binaries** — download from [GitHub Releases](https://github.com/mmdemirbas/logmerge/releases):
+Pre-built binaries are on [GitHub Releases](https://github.com/mmdemirbas/logmerge/releases):
 
 ```bash
 # Linux (amd64)
@@ -28,94 +51,122 @@ curl -L -o logmerge https://github.com/mmdemirbas/logmerge/releases/latest/downl
 chmod +x logmerge
 ```
 
-**From source** (requires Go 1.21+):
+From source (Go 1.21+):
 
 ```bash
 go install github.com/mmdemirbas/logmerge/cmd/logmerge@latest
 ```
 
-**Verify installation:**
+`logmerge --version` confirms the install.
 
-```bash
-logmerge --version
+## What comes out
+
+Interleaved files, a file alias per block, and a stack trace kept under the line that produced it:
+
+```text
+--- auth-service.log ---
+2026-03-13 01:21:22.000000000 [INFO] User "admin" logged in from 192.168.1.5
+2026-03-13 01:21:22.105000000 [DEBUG] Initializing session cache...
+--- database.log ---
+2026-03-13 01:21:22.500000000 [INFO] Query: SELECT * FROM users WHERE id = 1
+2026-03-13 01:21:22.505000000 [ERROR] Connection timeout:
+at db.connector.connect (connection.go:45)
+at main.main (main.go:12)
+caused by: context deadline exceeded
+--- auth-service.log ---
+2026-03-13 01:21:23.000000000 [INFO] Session expired for user "guest"
 ```
 
-## 📖 Usage
+- **Block headers** (`-b`): the `--- name ---` line marks every switch between source files.
+- **Orphan lines**: the three trace lines carry no timestamp, so they are written right after
+  the `ERROR` line that raised them.
+- **Width**: timestamps are normalised to nanosecond precision, zero-padded, so columns line up.
 
-LogMerge supports both CLI flags and an optional YAML configuration file. CLI flags override YAML
-values, and input paths are passed as positional arguments.
+## How it works
 
-### 1. Basic Execution
+![Discover, prefetch, merge on a min-heap, format and write](docs/pipeline.svg)
 
-```bash
-# Merge all log files in a directory
-./logmerge /var/log/myapp
+1. **Discover** — every path is walked, exclude patterns and aliases applied, and archives
+   opened in place. An entry inside an archive is addressed as
+   `path/to/archive.tar.gz!/entry/name.log`, which `--alias` and `--exclude` patterns also see.
+2. **Prefetch** — a goroutine per file parses the first timestamp so the merge can start with a
+   full heap. Files with no parseable timestamp are reported and skipped. Parsing state and
+   counters are per file, so this phase scales with cores and never takes a shared lock.
+3. **Merge** — a min-heap holds one entry per open file, keyed by the next line's timestamp,
+   with the timestamp stored beside the file pointer so a comparison never chases a pointer.
+   The earliest file is popped and streamed until its next line would overtake the heap's
+   next timestamp, then pushed back; each switch costs *O(log k)* for *k* files.
+4. **Format and write** — timestamp, level and alias prefixes are added and originals stripped
+   as requested, the `--since`/`--until` window applied, and lines go through a buffered
+   writer to stdout or `-o`.
 
-# Merge multiple paths, output to file
-./logmerge -o merged.log /var/log/app1 /var/log/app2
+The things that make it fast, in one place: newline scanning uses `bytes.IndexAny`, which is
+vectorised (NEON on arm64); the timestamp parser is straight-line code the branch predictor
+learns, which measured about 6× faster than a bit-trick version; the hot path does not
+allocate; and release builds are profile-guided (`task build-pgo`). On an M1 Max this reads
+about 1.2 GB/s in memory and about 1 GB/s from disk.
 
-# Use a YAML config as a base, override with flags
-./logmerge --config config.yaml -o merged.log /var/log/myapp
-```
+## Usage
 
-### 2. Filtering Examples
+CLI flags and an optional YAML file compose: flags override YAML values, and input paths are
+positional.
 
-```bash
-# Exclude backup and temp files using gitignore-style patterns
-./logmerge -e "*.bak" -e "*temp*" /var/log/myapp
-
-# Auto-ignore all archive files (.zip, .gz, .tar, etc.)
-./logmerge --ignore-archives /var/log/myapp
-
-# Load exclude patterns from a file
-./logmerge --ignore-file .logmergeignore /var/log/myapp
-
-# Combine: ignore archives + custom patterns
-./logmerge --ignore-archives -e "*.old" /var/log/myapp
-
-# Use -i/--in for input paths (equivalent to positional args)
-./logmerge -i /var/log/app1 -i /var/log/app2 -o merged.log
-```
-
-### 3. Formatting Examples
+### Selecting files
 
 ```bash
-# Prepend timestamps and show file separators
-./logmerge -t -b /var/log/myapp
+logmerge /var/log/myapp                              # a directory
+logmerge -o merged.log /var/log/app1 /var/log/app2   # several paths, into a file
+logmerge -i /var/log/app1 -i /var/log/app2           # the same with -i/--in
 
-# Prepend file alias to every line
-./logmerge -a --alias "console.log=driver" --alias "*/worker/*.log=worker" /var/log/myapp
-
-# Strip original timestamps, prepend normalized ones
-./logmerge -t -s /var/log/myapp
-
-# Prepend normalized log level column (TRACE/DEBUG/INFO/WARN/ERROR/FATAL)
-./logmerge --write-level /var/log/myapp
-
-# Strip original timestamps and levels, prepend normalized ones
-./logmerge -t -s --write-level --strip-level /var/log/myapp
-
-# Filter by time range
-./logmerge --since 2025-01-17T13:00:00Z --until 2025-01-17T14:00:00Z /var/log/myapp
-
-# List matched files without merging (dry run)
-./logmerge --dry-run /var/log/myapp
-
-# Follow symbolic links during directory traversal
-./logmerge --follow-symlinks /var/log/myapp
+logmerge -e "*.bak" -e "*temp*" /var/log/myapp       # gitignore-style excludes
+logmerge --ignore-file .logmergeignore /var/log/myapp
+logmerge --ignore-archives /var/log/myapp            # skip .zip .gz .tar … entirely
+logmerge --follow-symlinks /var/log/myapp
+logmerge --dry-run /var/log/myapp                    # list what would be merged
 ```
 
-### 4. YAML Configuration
+### Shaping the output
 
-For complex setups, use a YAML config file. See `conf/example.yaml` for all available fields.
+```bash
+logmerge -t -b /var/log/myapp                        # normalised timestamps + file headers
+logmerge -a --alias "console.log=driver" --alias "*/worker/*.log=worker" /var/log/myapp
+logmerge -t -s /var/log/myapp                        # replace the original timestamp
+logmerge --write-level /var/log/myapp                # TRACE/DEBUG/INFO/WARN/ERROR/FATAL column
+logmerge -t -s --write-level --strip-level /var/log/myapp
+logmerge --since 2025-01-17T13:00:00Z --until 2025-01-17T14:00:00Z /var/log/myapp
+```
+
+### Flags
+
+| Flag | Effect |
+|---|---|
+| `-i, --in <path>` | Input file or directory; repeatable, added to positional args |
+| `-o, --out <path>` | Output file (default: stdout) |
+| `-t, --write-timestamp` | Prepend a normalised timestamp to each line |
+| `-s, --strip-timestamp` | Remove the original timestamp from each line |
+| `--write-level` | Prepend a normalised level column (`TRACE` … `FATAL`) |
+| `--strip-level` | Remove the original level token |
+| `-b, --write-block-alias` | Insert `--- name ---` when the source file changes |
+| `-a, --write-line-alias` | Prepend the source alias to each line |
+| `--alias <glob=name>` | Name a file or glob; repeatable |
+| `-e, --exclude <pattern>` | Gitignore-style exclude; repeatable; `!` negates |
+| `--ignore-file <path>` | Read exclude patterns from a file |
+| `--ignore-archives` | Skip `.zip .gz .tar .rar .7z .tgz .bz2 .tbz2 .xz .txz` |
+| `--since` / `--until <ts>` | Keep only lines inside the window (RFC 3339) |
+| `--dry-run` | List matched files without merging |
+| `--follow-symlinks` | Follow symbolic links while walking directories |
+| `--config <path>` | YAML file as the base; flags override it |
+| `-v, --version` | Print the version |
+
+### YAML configuration
+
+For a setup you run often. `conf/example.yaml` lists every field.
 
 ```yaml
 InputPaths:
   - /var/log/myapp
   - /var/log/myapp-worker
-
 OutputFile: /tmp/merged.log
-
 ListFilesConfig:
   IgnoreArchives: true
   IgnorePatterns:
@@ -124,7 +175,6 @@ ListFilesConfig:
   FileAliases:
     "console.log": "driver"
     "*/worker/*.log": "worker"
-
 MergeConfig:
   WriteTimestampPerLine: true
   WriteAliasPerBlock: true
@@ -132,139 +182,33 @@ MergeConfig:
   MaxTimestamp: "2025-01-18T00:00:00Z"
 ```
 
-### 5. Key Flags
+### Archives
 
-* **`-i, --in <path>`**: Input file or directory. Repeatable. Added to positional args.
-* **`-o, --out <path>`**: Output file (default: stdout).
-* **`-t, --write-timestamp`**: Prepend a normalized timestamp to each output line.
-* **`-s, --strip-timestamp`**: Remove the original timestamp from each output line.
-* **`--write-level`**: Prepend a normalized log level column (`TRACE`/`DEBUG`/`INFO`/`WARN`/`ERROR`/`FATAL`).
-* **`--strip-level`**: Remove the original log level token from each output line.
-* **`-b, --write-block-alias`**: Insert a `--- filename ---` separator when the source file changes.
-* **`-a, --write-line-alias`**: Prepend the source file alias to each output line.
-* **`-e, --exclude <pattern>`**: Gitignore-style glob patterns to exclude files. Repeatable. Prefix
-  with `!` to negate.
-* **`--ignore-archives`**: Shorthand to ignore `.zip`, `.gz`, `.tar`, `.rar`, `.7z`, `.tgz`, `.bz2`,
-  `.tbz2`, `.xz`, `.txz`.
-* **`--dry-run`**: List matched files without merging.
-* **`--follow-symlinks`**: Follow symbolic links during directory traversal.
-* **`--since / --until <timestamp>`**: Filter output to a time range (RFC3339 format).
-* **`--config <path>`**: Load a YAML configuration file as base. CLI flags override YAML values.
-* **`-v, --version`**: Print version and exit.
+| Format | Extensions | How it is read |
+|---|---|---|
+| gzip | `.gz` | streamed |
+| bzip2 | `.bz2` | streamed |
+| xz | `.xz` | streamed |
+| zip | `.zip` | each entry as its own file |
+| tar | `.tar` | entries buffered in memory |
+| tar + gzip | `.tar.gz`, `.tgz` | streamed, entries buffered |
+| tar + bzip2 | `.tar.bz2`, `.tbz2` | streamed, entries buffered |
+| tar + xz | `.tar.xz`, `.txz` | streamed, entries buffered |
 
-## 📦 Transparent Decompression
+## Development
 
-LogMerge automatically handles compressed and archived files during file discovery:
-
-| Format    | Extensions          | Description                                        |
-|-----------|---------------------|----------------------------------------------------|
-| gzip      | `.gz`               | Single compressed file, streamed on-the-fly        |
-| bzip2     | `.bz2`              | Single compressed file, streamed on-the-fly        |
-| xz        | `.xz`               | Single compressed file, streamed on-the-fly        |
-| zip       | `.zip`              | Multi-entry archive, each entry as a separate file |
-| tar       | `.tar`              | Multi-entry archive, entries buffered into memory  |
-| tar+gzip  | `.tar.gz`, `.tgz`   | Compressed tar archive                             |
-| tar+bzip2 | `.tar.bz2`, `.tbz2` | Compressed tar archive                             |
-| tar+xz    | `.tar.xz`, `.txz`   | Compressed tar archive                             |
-
-Archive files are processed transparently — no extraction step is needed. Virtual paths for
-multi-entry archives use the format `path/to/archive.tar.gz!/entry/name.log`, which also works
-with `--alias` and `--exclude` patterns.
-
-To skip all archive/compressed files entirely, use `--ignore-archives`.
-
-## 📝 Output Preview
-
-The following example demonstrates how LogMerge handles interleaved files, filename aliases, and
-lines without explicit timestamps (e.g., stack traces or multi-line logs).
-
-```text
---- auth-service.log ---
-2026-03-13 01:21:22.000000000 [INFO] User "admin" logged in from 192.168.1.5
-2026-03-13 01:21:22.105000000 [DEBUG] Initializing session cache...
-
---- database.log ---
-2026-03-13 01:21:22.500000000 [INFO] Query: SELECT * FROM users WHERE id = 1
-2026-03-13 01:21:22.505000000 [ERROR] Connection timeout:
-at db.connector.connect (connection.go:45)
-at main.main (main.go:12)
-caused by: context deadline exceeded
-
---- auth-service.log ---
-2026-03-13 01:21:23.000000000 [INFO] Session expired for user "guest"
-```
-
-### 💡 Key Output Features
-
-**Block Aliases**: When WriteAliasPerBlock is enabled, the source filename is prepended with ---
-separators whenever the stream switches files.
-
-**Orphan Handling**: Notice the stack trace under database.log. Because those lines have no
-timestamp, LogMerge correctly keeps them immediately following the parent log line that generated
-them, maintaining the logical context.
-
-**Precision**: Timestamps are normalized to nanosecond precision (padding with zeros where
-necessary) to ensure a standard width.
-
-## 🚀 Performance Highlights
-
-Current benchmarks on Apple M1 Max hardware:
-
-- **Throughput:** ~1.2 GB/s (in-memory), ~1 GB/s (from disk)
-- **Memory Profile:** Near-zero allocations in the hot path.
-- **Scaling:** Parallel pre-fetching utilizes all available CPU cores.
-
-## 🛠 Architectural Optimizations
-
-### 1. Cache-Friendly Min-Heap
-
-The core merge logic uses a specialized `MinHeap`. To avoid "pointer chasing" and L1 cache misses,
-the heap entries store the `Timestamp` contiguously with the `FileHandle` pointer, ensuring the
-CPU's branch predictor and prefetcher can operate at peak efficiency.
-
-### 2. SIMD-Accelerated Searching
-
-Instead of sequential byte-scanning, the tool utilizes assembly-optimized primitives (
-`bytes.IndexAny`). On ARM64 (M1 Max), this leverages **NEON** vector instructions to scan for
-newlines across 16-32 bytes in a single clock cycle.
-
-### 3. Lock-Free Concurrency
-
-Following a "Localize & Aggregate" pattern, the metrics and parsing state are localized to each
-`FileHandle`. This eliminates global mutex contention and data races, allowing the CPU-intensive
-timestamp parsing phase to scale linearly with the number of cores.
-
-### 4. Branch-Optimized Parsing
-
-Timestamp parsing has been restructured to favor linear execution. By utilizing standard branching
-patterns that the CPU's **Branch Prediction Unit (BPU)** can easily learn, we achieved a ~6x
-performance increase over traditional bitwise-logic hacks.
-
-### 5. Profile-Guided Optimization (PGO)
-
-The build pipeline supports **PGO**, allowing the Go compiler to use real-world CPU profiles to make
-aggressive inlining and devirtualization decisions.
-
-## 🔨 Development
-
-📋 Prerequisites:
-
-- **Go:** 1.21+
-- **Task:** (Optional) for build automation
-
-Tasks are managed via `go-task`.
+Go 1.21+ and, optionally, [go-task](https://taskfile.dev/).
 
 ```bash
-# Run benchmarks and generate CPU/Mem profiles
-task benchmark
-
-# Build a PGO-optimized binary for the current OS
-task build-pgo
-
-# Run cross-compilation for Linux, Darwin, and Windows
-task dist
+task all          # clean, test, build
+task bench        # benchmarks with CPU/mem/trace profiles under out/
+task build-pgo    # profile-guided build for this OS (after task bench)
+task dist         # cross-compile with PGO for darwin/linux/windows × amd64/arm64
+task profile      # open the CPU flame graph
 ```
 
-## ⚖️ License
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-MIT
+## License
+
+[MIT](LICENSE)

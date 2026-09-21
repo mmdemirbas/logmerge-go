@@ -40,3 +40,4 @@ desktop.ini
 /examples/application_*/
 /files.txt
 !/examples/small**
+tmp/

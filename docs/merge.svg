@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8f98"/>
+    </marker>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; }
+      .ts { fill: #6b7280; }
+      .txt { fill: #1f2937; }
+      .lvl { font-weight: 600; }
+      .orphan { fill: #9ca3af; font-style: italic; }
+      .title { font-size: 13px; font-weight: 600; fill: #374151; }
+      .cap { font-size: 13px; fill: #6b7280; }
+      .h { font-size: 16px; font-weight: 700; fill: #111827; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+
+  <!-- left: input files -->
+  <text x="40" y="44" class="h">Input: many files, each in its own order</text>
+
+  <!-- auth.log -->
+  <g transform="translate(40,64)">
+    <rect width="420" height="98" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <rect width="6" height="98" rx="3" fill="#3b82f6"/>
+    <text x="18" y="22" class="title mono">auth.log</text>
+    <g class="mono" transform="translate(18,44)">
+      <text><tspan class="ts">01:21:22.000</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">user "admin" logged in</tspan></text>
+      <text y="22"><tspan class="ts">01:21:23.000</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">session expired for "guest"</tspan></text>
+      <text y="44"><tspan class="ts">01:21:24.100</tspan> <tspan class="lvl txt">WARN</tspan> <tspan class="txt">token near expiry</tspan></text>
+    </g>
+  </g>
+
+  <!-- database.log -->
+  <g transform="translate(40,176)">
+    <rect width="420" height="142" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <rect width="6" height="142" rx="3" fill="#22c55e"/>
+    <text x="18" y="22" class="title mono">database.log</text>
+    <g class="mono" transform="translate(18,44)">
+      <text><tspan class="ts">01:21:22.500</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">SELECT * FROM users WHERE id = 1</tspan></text>
+      <text y="22"><tspan class="ts">01:21:22.505</tspan> <tspan class="lvl" fill="#b91c1c">ERROR</tspan> <tspan class="txt">connection timeout:</tspan></text>
+      <text y="44" class="orphan">&#160;&#160;&#160;&#160;at db.connector.connect (connection.go:45)</text>
+      <text y="66" class="orphan">&#160;&#160;&#160;&#160;caused by: context deadline exceeded</text>
+      <text y="88"><tspan class="ts">01:21:23.800</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">reconnected</tspan></text>
+    </g>
+  </g>
+
+  <!-- worker.log.gz -->
+  <g transform="translate(40,332)">
+    <rect width="420" height="76" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+    <rect width="6" height="76" rx="3" fill="#f97316"/>
+    <text x="18" y="22" class="title mono">worker.log.gz</text>
+    <text x="150" y="22" class="cap">read while still compressed</text>
+    <g class="mono" transform="translate(18,44)">
+      <text><tspan class="ts">01:21:21.900</tspan> <tspan class="lvl txt">DEBUG</tspan> <tspan class="txt">job 17 queued</tspan></text>
+      <text y="22"><tspan class="ts">01:21:23.400</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">job 17 done</tspan></text>
+    </g>
+  </g>
+
+  <text x="40" y="440" class="cap">Lines without a timestamp (stack traces, wrapped messages)</text>
+  <text x="40" y="458" class="cap">belong to the line above them.</text>
+
+  <!-- arrows -->
+  <path d="M470 113 C 560 113, 560 250, 640 250" fill="none" stroke="#8a8f98" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M470 247 C 560 247, 560 250, 640 250" fill="none" stroke="#8a8f98" stroke-width="2"/>
+  <path d="M470 370 C 560 370, 560 250, 640 250" fill="none" stroke="#8a8f98" stroke-width="2"/>
+  <text x="520" y="222" class="cap" text-anchor="middle">logmerge</text>
+
+  <!-- right: merged stream -->
+  <text x="660" y="44" class="h">Output: one stream, ordered by time</text>
+  <g transform="translate(660,64)">
+    <rect width="500" height="392" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <g class="mono" transform="translate(0,26)">
+      <rect x="10" y="-13" width="6" height="18" rx="3" fill="#f97316"/>
+      <text x="26"><tspan class="ts">01:21:21.900</tspan> <tspan class="lvl txt">DEBUG</tspan> <tspan class="txt">job 17 queued</tspan></text>
+
+      <rect x="10" y="9" width="6" height="18" rx="3" fill="#3b82f6"/>
+      <text x="26" y="22"><tspan class="ts">01:21:22.000</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">user "admin" logged in</tspan></text>
+
+      <rect x="10" y="31" width="6" height="18" rx="3" fill="#22c55e"/>
+      <text x="26" y="44"><tspan class="ts">01:21:22.500</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">SELECT * FROM users WHERE id = 1</tspan></text>
+
+      <rect x="10" y="53" width="6" height="84" rx="3" fill="#22c55e"/>
+      <text x="26" y="66"><tspan class="ts">01:21:22.505</tspan> <tspan class="lvl" fill="#b91c1c">ERROR</tspan> <tspan class="txt">connection timeout:</tspan></text>
+      <text x="26" y="88" class="orphan">&#160;&#160;&#160;&#160;at db.connector.connect (connection.go:45)</text>
+      <text x="26" y="110" class="orphan">&#160;&#160;&#160;&#160;caused by: context deadline exceeded</text>
+
+      <rect x="10" y="119" width="6" height="18" rx="3" fill="#3b82f6"/>
+      <text x="26" y="132"><tspan class="ts">01:21:23.000</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">session expired for "guest"</tspan></text>
+
+      <rect x="10" y="141" width="6" height="18" rx="3" fill="#f97316"/>
+      <text x="26" y="154"><tspan class="ts">01:21:23.400</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">job 17 done</tspan></text>
+
+      <rect x="10" y="163" width="6" height="18" rx="3" fill="#22c55e"/>
+      <text x="26" y="176"><tspan class="ts">01:21:23.800</tspan> <tspan class="lvl txt">INFO</tspan> <tspan class="txt">reconnected</tspan></text>
+
+      <rect x="10" y="185" width="6" height="18" rx="3" fill="#3b82f6"/>
+      <text x="26" y="198"><tspan class="ts">01:21:24.100</tspan> <tspan class="lvl txt">WARN</tspan> <tspan class="txt">token near expiry</tspan></text>
+    </g>
+
+    <line x1="20" y1="256" x2="480" y2="256" stroke="#e5e7eb"/>
+    <text x="20" y="284" class="cap">The colour bar is the source file. With <tspan class="mono">-a</tspan> every line carries</text>
+    <text x="20" y="302" class="cap">its file alias; with <tspan class="mono">-b</tspan> a <tspan class="mono">--- name ---</tspan> header marks each switch.</text>
+    <text x="20" y="334" class="cap">The stack trace under the <tspan class="mono">ERROR</tspan> line has no timestamp of its own,</text>
+    <text x="20" y="352" class="cap">so it travels with that line instead of drifting to the top or bottom.</text>
+  </g>
+
+  <text x="660" y="490" class="cap">Timestamps are normalised to one width (<tspan class="mono">-t</tspan>), the original can be</text>
+  <text x="660" y="508" class="cap">stripped (<tspan class="mono">-s</tspan>), and a level column added (<tspan class="mono">--write-level</tspan>).</text>
+</svg>
