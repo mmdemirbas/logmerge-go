@@ -124,12 +124,12 @@ tasks:
   inspect-cpu:
     desc: "Browse captured CPU profile in a web browser"
     cmds:
-      - go tool pprof -http=:8080 {{.OUT_DIR}}/{{.CPU_PROF_FILE}} & sleep 2 && open http://localhost:8080/ui/flamegraph
+      - go tool pprof -http=localhost:6060 {{.OUT_DIR}}/{{.CPU_PROF_FILE}} & sleep 2 && open http://localhost:6060/ui/flamegraph
 
   inspect-mem:
     desc: "Browse captured memory profile in a web browser"
     cmds:
-      - go tool pprof -http=:8080 {{.OUT_DIR}}/{{.MEM_PROF_FILE}}
+      - go tool pprof -http=localhost:6060 {{.OUT_DIR}}/{{.MEM_PROF_FILE}}
 
   inspect-trace:
     desc: "View execution trace"
