@@ -98,7 +98,7 @@ tasks:
   profile:
     desc: "Run benchmark and immediately open CPU flame graph"
     cmds:
-      - task: benchmark
+      - task: bench
       - task: inspect-cpu
 
   run:
@@ -204,6 +204,6 @@ tasks:
     cmds:
       - |
         if [ ! -f {{.OUT_DIR}}/{{.CPU_PROF_FILE}} ]; then
-          echo "Error: {{.OUT_DIR}}/{{.CPU_PROF_FILE}} not found. Run 'task benchmark' first."
+          echo "Error: {{.OUT_DIR}}/{{.CPU_PROF_FILE}} not found. Run 'task bench' first."
           exit 1
         fi
