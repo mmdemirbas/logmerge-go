@@ -150,7 +150,7 @@ func TestMatcherShouldInclude(t *testing.T) {
 		{"yarn+spark spark included", []string{"*", "!**/yarn/**", "!**/spark/**", "**/nm/**"},
 			"app/192.0.2.61/spark/executor.log", true},
 		{"yarn+spark unrelated excluded", []string{"*", "!**/yarn/**", "!**/spark/**", "**/nm/**"},
-			"app/192.0.2.143/oms/pms/pms.log", false},
+			"app/192.0.2.143/monitor/agent/agent.log", false},
 	}
 
 	for _, tt := range tests {

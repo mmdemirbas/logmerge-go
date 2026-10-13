@@ -1,9 +1,14 @@
 # yaml-language-server: $schema=schema.json
+#
+# The config `task run` (and `./ctl merge`) reads. Paths are relative to the
+# directory logmerge runs in, the repository root for both. Point InputPaths at
+# your own logs, or pass CONF_FILE=<file> to use another config.
+# conf/example.yaml documents every field.
 InputPaths:
-  - "/Users/md/dev/mmdemirbas/logmerge-go/examples/application_1700000000000_0001"
+  - examples/small
 
-OutputFile: "/Users/md/dev/mmdemirbas/logmerge-go/out/merged.log"
-LogFile: "/Users/md/dev/mmdemirbas/logmerge-go/out/stats.log"
+OutputFile: out/merged.log
+LogFile: out/stats.log
 
 ProfilingEnabled: false
 
@@ -11,25 +16,10 @@ ListFilesConfig:
   IgnoreArchives: true
   IgnorePatterns: []
 
+  # Glob pattern or relative path -> short name shown in the merged output.
   FileAliases:
-    "192.0.2.240/democache/my-worker/myworker.INFO.20250115-172150.3239354": "cc"
-    "192.0.2.240/democache/my-worker/myworker.INFO": "cc"
-    "192.0.2.240/democache/my-worker/myworker.WARNING.20250115-172623.3239354": "cc"
-    "192.0.2.240/democache/my-worker/myworker.WARNING": "cc"
-    "192.0.2.240/democache/my-worker/myworker.ERROR.20250115-172623.3239354": "cc"
-    "192.0.2.240/democache/my-worker/myworker.ERROR": "cc"
-    "192.0.2.240/democache/check-worker-instance.log": "cc"
-    "192.0.2.240/democache/my-sidecar/my-sidecar.log": "my-sidecar"
-    "192.0.2.240/democache/check-sidecar-instance.log": "my-sidecar"
-    "192.0.2.240/democache/my-sidecar/my-sidecar-bg-task.log": "my-sidecar"
-    "192.0.2.240/democache/checkServiceHealthCheck.log": "my-health"
-    "192.0.2.240/yarn/nm/yarn-nodemanager-period-check.log": "yarn-nodemanager-period-check"
-    "192.0.2.240/yarn/nm/nodemanager-omm-20250107224846-pid340890-gc.log.0.current": "yarn-gc"
-    "yarn/worker-0003.example.test_8041/container_e01_1700000000000_0001_01_000003/stdout.ext.log": "executor-2"
-    "yarn/worker-0002.example.test_8041/container_e01_1700000000000_0001_01_000002/stdout.ext.log": "executor-1"
-    "yarn/worker-0001.example.test_8041/container_e01_1700000000000_0001_01_000001/stdout.ext.log": "AppMaster"
-    "console.log": "driver"
-    "status.log": "status"
+    "file1.log": "app"
+    "file2.log": "worker"
 
 ParseTimestampConfig:
   IgnoreTimezoneInfo: true
@@ -43,8 +33,9 @@ MergeConfig:
   WriteAliasPerLine: false
   WriteTimestampPerLine: true
 
-  MinTimestamp: "2025-01-17T13:12:41.434816Z"
-  MaxTimestamp: "2025-01-17T13:14:12.863Z"
+  # Only lines inside this window (RFC3339); omit either side to leave it open.
+  # MinTimestamp: "2025-01-01T00:00:00Z"
+  # MaxTimestamp: "2025-01-02T00:00:00Z"
 
   BufferSizeForRead: 104857600 # 100 MB
   BufferSizeForWrite: 104857600 # 100 MB
