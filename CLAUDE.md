@@ -27,6 +27,12 @@ task trace              # Run with GC tracing (GODEBUG=gctrace=1)
 task install-completions       # Install shell completions (bash/zsh/fish)
 ```
 
+`./ctl` offers the common ones under the shared verbs for the ajans board
+(`ajans.toml` declares them; `./ctl --list` prints them): `build`, `build pgo`,
+`build dist`, `test`, `check` (`task quality`, after `./ctl --check`), `bench`,
+`merge` (`task run`), `clean`, and `./ctl deploy release [major|minor|patch|vX.Y.Z]`,
+which runs the gate, then tags and pushes; the release workflow publishes on the tag.
+
 Running a single test or benchmark directly:
 ```bash
 go test -run TestName ./internal/core/

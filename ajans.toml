@@ -1,0 +1,35 @@
+#:schema ../ajans/schema/project-2.schema.json
+contract = 2
+
+[verbs]
+deploy = "Publish logmerge"
+
+[operations.build]
+summary = "Build build/logmerge for this machine"
+
+[operations."build pgo"]
+summary = "Profile-guided build for this machine (needs out/cpu.prof from ./ctl bench)"
+
+[operations."build dist"]
+summary = "Cross-compile with PGO for darwin/linux/windows x amd64/arm64 into dist/"
+
+[operations.test]
+summary = "Go tests"
+
+[operations.check]
+summary = "Gate: manifest, tests with race and coverage, golangci-lint"
+
+[operations.bench]
+summary = "Benchmarks with CPU, memory and trace profiles under out/"
+
+[operations.merge]
+summary = "Build and merge the logs conf/default.yaml names (CONF_FILE=<file> for another)"
+intent = "run"
+
+[operations.clean]
+summary = "Remove build/, dist/ and out/"
+
+[operations."deploy release"]
+summary = "Gate, then tag and push the next version (major|minor|patch or vX.Y.Z); the release workflow publishes it"
+target = "github:release"
+effects = ["publishes"]
