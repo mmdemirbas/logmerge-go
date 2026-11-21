@@ -2,14 +2,14 @@
 
 **Many log files in, one stream out — ordered by time, at about 1 GB/s.**
 
-[![CI](https://github.com/mmdemirbas/logmerge/actions/workflows/ci.yml/badge.svg)](https://github.com/mmdemirbas/logmerge/actions/workflows/ci.yml)
-[![Go](https://img.shields.io/github/go-mod/go-version/mmdemirbas/logmerge)](https://go.dev/)
-[![Release](https://img.shields.io/github/v/release/mmdemirbas/logmerge)](https://github.com/mmdemirbas/logmerge/releases)
+[![CI](https://github.com/mmdemirbas/logmerge-go/actions/workflows/ci.yml/badge.svg)](https://github.com/mmdemirbas/logmerge-go/actions/workflows/ci.yml)
+[![Go](https://img.shields.io/github/go-mod/go-version/mmdemirbas/logmerge-go)](https://go.dev/)
+[![Release](https://img.shields.io/github/v/release/mmdemirbas/logmerge-go)](https://github.com/mmdemirbas/logmerge-go/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [Website](https://mmdemirbas.github.io/logmerge-go/) ·
-[Releases](https://github.com/mmdemirbas/logmerge/releases) ·
-[Source](https://github.com/mmdemirbas/logmerge) ·
+[Releases](https://github.com/mmdemirbas/logmerge-go/releases) ·
+[Source](https://github.com/mmdemirbas/logmerge-go) ·
 [Project page](https://mdemirbas.com/en/projects/logmerge/)
 
 ![Three log files merged into one chronological stream](docs/merge.svg)
@@ -40,25 +40,17 @@ logmerge -t -b /var/log/app1 /var/log/app2 | less   # normalised timestamps, fil
 
 ## Install
 
-Pre-built binaries are on [GitHub Releases](https://github.com/mmdemirbas/logmerge/releases):
-
-```bash
-# Linux (amd64)
-curl -L -o logmerge https://github.com/mmdemirbas/logmerge/releases/latest/download/logmerge-linux-amd64
-chmod +x logmerge
-
-# macOS (Apple Silicon)
-curl -L -o logmerge https://github.com/mmdemirbas/logmerge/releases/latest/download/logmerge-darwin-arm64
-chmod +x logmerge
-```
-
-From source (Go 1.21+):
+From source, with Go 1.26 or newer:
 
 ```bash
 go install github.com/mmdemirbas/logmerge/cmd/logmerge@latest
 ```
 
-`logmerge --version` confirms the install.
+The module path is still `github.com/mmdemirbas/logmerge`; GitHub forwards it to this
+repository. `logmerge --version` confirms the install; a `go install` build reports `dev`.
+
+Pre-built binaries for Linux, macOS and Windows on amd64 and arm64 come with the first release
+on [GitHub Releases](https://github.com/mmdemirbas/logmerge-go/releases).
 
 ## What comes out
 
