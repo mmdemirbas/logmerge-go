@@ -210,6 +210,12 @@ task profile      # open the CPU flame graph
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Feedback
+
+- Something broken? [Report a problem](https://github.com/mmdemirbas/logmerge-go/issues/new?template=bug.yml).
+- An idea, or a step that was harder than it should be? [Suggest an idea](https://github.com/mmdemirbas/logmerge-go/issues/new?template=idea.yml).
+- A question, or not sure it is a bug? [Start a discussion](https://github.com/mmdemirbas/logmerge-go/discussions).
+
 ## License
 
 [MIT](LICENSE)
