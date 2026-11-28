@@ -7,8 +7,10 @@
 <meta name="description" content="Read a distributed job&#x27;s logs as one timeline: directories, files and .gz archives merged in timestamp order, each line traceable to its file, stack traces kept under the line that raised them.">
 <meta property="og:title" content="LogMerge: read every log file of a job as one timeline">
 <meta property="og:description" content="Read a distributed job&#x27;s logs as one timeline: directories, files and .gz archives merged in timestamp order, each line traceable to its file, stack traces kept under the line that raised them.">
-<meta property="og:image" content="https://mmdemirbas.github.io/logmerge-go/assets/merge.svg">
-<link rel="canonical" href="https://mmdemirbas.github.io/logmerge-go/">
+<meta property="og:image" content="https://tools.mdemirbas.com/logmerge-go/assets/merge.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.mdemirbas.com/logmerge-go/">
+<link rel="canonical" href="https://tools.mdemirbas.com/logmerge-go/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d97706'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +20,15 @@
 :root { --accent: #d97706; --accent-2: #ef4444; --accent-on: #ffffff; --accent-ink-on-paper: #b45309; }
 @media (prefers-color-scheme: dark) { :root { --accent-ink-on-paper: #fbbf24; } }
 </style>
+<script>if (location.hostname === "mmdemirbas.github.io")
+  fetch("https://tools.mdemirbas.com/ping", { cache: "no-store" }).then(function (r) {
+    if (r.ok) location.replace("https://tools.mdemirbas.com" + location.pathname + location.search + location.hash);
+  }, function () {});</script>
+<script>if (location.hostname === "tools.mdemirbas.com") {
+  var s = document.createElement("script");
+  s.src = "/_olcum/olcum.js"; s.async = true; s.dataset.endpoint = "/api/olcum";
+  document.head.appendChild(s);
+}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -32,21 +43,21 @@
   <p class="lead">Driver logs, executor logs, sidecars, rotated files and their .gz archives come out as one stream in timestamp order. Each line still says which file it came from, and a stack trace stays under the line that raised it. About 1 GB/s from disk on an M1 Max.</p>
   <div class="cta"><a class="btn btn-solid" href="#install">Install</a><a class="btn btn-quiet" href="https://github.com/mmdemirbas/logmerge-go" rel=noopener><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a></div>
   
-  <div class="stats"><div><b>≈1 GB/s</b><span>from disk on an M1 Max</span></div><div><b>0</b><span>allocations in the hot path</span></div><div><b>8</b><span>archive formats read in place</span></div></div>
+  <div class="stats"><div><b>≈1 GB/s</b><span>from disk on an M1 Max</span></div><div><b>8</b><span>archive formats read in place</span></div></div>
   <div class="visual"><figure class="hero-fig frame plain"><img src="assets/merge.svg" alt="Three log files merged into one chronological stream" loading="eager"></figure></div>
 </div></section>
 
-<section id="why"><div class="wrap">
+<section id="why" data-olcum-bolum="why"><div class="wrap">
   <p class="pitch">A distributed job leaves its story scattered across a dozen files. Reading them one at a time means reconstructing the timeline in your head. <em>LogMerge writes the timeline.</em></p>
   <div class="features" style="margin-top: clamp(1.5rem, 4vw, 2.5rem)"><div class="feature"><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></div><h3>Point it at anything</h3><p>Files, directories, globs. <code>.gz</code>, <code>.bz2</code>, <code>.xz</code>, <code>.zip</code> and <code>.tar.*</code> are read in place — no extraction step, and an entry inside an archive is addressable by name.</p></div><div class="feature"><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Timestamps in many shapes</h3><p>ISO 8601 with <code>T</code> or a space, ctime as syslog and the JVM write it, date-time-millis. All normalised to one width on the way out.</p></div><div class="feature"><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></div><h3>Orphan lines stay put</h3><p>A stack trace or a wrapped message has no timestamp of its own, so it follows the line before it instead of drifting to the top or the bottom.</p></div><div class="feature"><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Know where a line came from</h3><p>A per-line alias with <code>-a</code>, or a <code>--- file ---</code> header at each switch with <code>-b</code>; glob-to-name aliases keep long paths short.</p></div><div class="feature"><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Fast enough to forget</h3><p>A min-heap merge with parallel prefetch, vectorised newline scanning, a branch-predictable parser and an optional profile-guided build (<code>task build-pgo</code>) — nothing allocates per line.</p></div><div class="feature"><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6"/></svg></div><h3>Flags or YAML</h3><p>Everything is a flag; a YAML file is the base for setups you run often, and flags override it.</p></div></div>
 </div></section>
 
-<section id="how"><div class="wrap">
+<section id="how" data-olcum-bolum="how"><div class="wrap">
   <div class="section-head"><h2>How a merge runs</h2><p>Four stages, and the heap is the whole trick.</p></div>
   <div class="how split"><div><figure class="fig frame plain"><img src="assets/pipeline.svg" alt="Discover, prefetch, merge on a min-heap, format and write" loading="lazy"></figure></div><ol class="steps"><li><div><b>Discover</b><p>Every path is walked, exclude patterns and aliases applied, archives opened in place. An entry inside an archive is a virtual file, <code>archive.tar.gz!/entry/name.log</code>.</p></div></li><li><div><b>Prefetch, in parallel</b><p>A goroutine per file parses the first timestamp so the merge starts with a full heap. Files with no parseable timestamp are reported and skipped; no shared lock anywhere.</p></div></li><li><div><b>Merge on a min-heap</b><p>One entry per open file, keyed by its next line's timestamp, stored beside the file pointer. Pop the earliest, stream it until its next line would overtake the heap, push back — <i>O(log k)</i> per switch.</p></div></li><li><div><b>Format and write</b><p>Timestamp, level and alias prefixes added and originals stripped as asked, the <code>--since</code>/<code>--until</code> window applied, buffered writes to stdout or a file.</p></div></li></ol></div>
   
 </div></section>
-<section id="install"><div class="wrap">
+<section id="install" data-olcum-bolum="install"><div class="wrap">
   <div class="section-head"><h2>Install</h2><p class="release">No release yet: build it from source below.</p><p>From source with Go 1.26 or newer. Pre-built binaries come with the first release.</p></div>
   <div class="install "><div><h3>From source, then a first run</h3><pre class="code"><code>go install github.com/mmdemirbas/logmerge/cmd/logmerge@latest
 
@@ -54,7 +65,7 @@ logmerge ./logs -o merged.log        <span class="c"># everything under ./logs</
 logmerge -t -b /var/log/app1 /var/log/app2 | less
 logmerge --dry-run /var/log/myapp   <span class="c"># list what would be merged</span></code></pre><p class=note><code>-t</code> normalises timestamps, <code>-b</code> marks each switch between files. The module path is still <code>…/logmerge</code>; GitHub forwards it to this repository.</p></div></div>
 </div></section>
-<section id="output"><div class="wrap">
+<section id="output" data-olcum-bolum="output"><div class="wrap">
   <div class="section-head"><h2>What comes out</h2><p>Interleaved files, a header per block, and the stack trace kept under the line that produced it.</p></div>
   <pre class="code"><code>--- auth-service.log ---
 2026-03-13 01:21:22.000000000 [INFO] User &quot;admin&quot; logged in
@@ -67,7 +78,7 @@ at main.main (main.go:12)
 caused by: context deadline exceeded
 --- auth-service.log ---
 2026-03-13 01:21:23.000000000 [INFO] Session expired for user &quot;guest&quot;</code></pre>
-</div></section><section id="flags"><div class="wrap">
+</div></section><section id="flags" data-olcum-bolum="flags"><div class="wrap">
   <div class="section-head"><h2>Flags</h2></div>
   <div class="table-wrap"><table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody><tr><td><code>-i, --in</code></td><td>Input file or directory; repeatable, added to positional args</td></tr><tr><td><code>-o, --out</code></td><td>Output file (default: stdout)</td></tr><tr><td><code>-t</code> / <code>-s</code></td><td>Prepend a normalised timestamp / strip the original one</td></tr><tr><td><code>--write-level</code> / <code>--strip-level</code></td><td>Add a normalised level column / remove the original token</td></tr><tr><td><code>-b</code> / <code>-a</code></td><td>Header at each file switch / alias on every line</td></tr><tr><td><code>--alias glob=name</code></td><td>Name a file or glob; repeatable</td></tr><tr><td><code>-e pattern</code>, <code>--ignore-file</code></td><td>Gitignore-style excludes; <code>!</code> negates</td></tr><tr><td><code>--ignore-archives</code></td><td>Skip <code>.zip .gz .tar .rar .7z .tgz .bz2 .tbz2 .xz .txz</code></td></tr><tr><td><code>--since</code> / <code>--until</code></td><td>Keep only lines inside the window (RFC 3339)</td></tr><tr><td><code>--dry-run</code>, <code>--follow-symlinks</code></td><td>List matched files without merging; follow links while walking</td></tr><tr><td><code>--config path</code></td><td>YAML file as the base; flags override it</td></tr></tbody></table></div>
 </div></section>
@@ -77,9 +88,9 @@ caused by: context deadline exceeded
   <div class="links"><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go#readme" rel=noopener><b>README</b><span>The full manual: every flag, the YAML file, archive formats, development.</span><small>GitHub</small></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go" rel=noopener><b>Source</b><span>Go, no runtime dependencies; the vendored decompressors are the only third-party code.</span><small>MIT licence</small></a></div>
 </div></section>
 
-<section id="feedback"><div class="wrap">
+<section id="feedback" data-olcum-bolum="feedback"><div class="wrap">
   <div class="section-head"><h2>Feedback</h2><p>Issues and discussions are public, so an answer given once is there for the next person with the same question.</p></div>
-  <div class="links"><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/issues/new?template=bug.yml" rel=noopener><b>Report a problem</b><span>Something does not work the way this page says. The form asks for the version and the steps.</span></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/issues/new?template=idea.yml" rel=noopener><b>Suggest an idea</b><span>A missing feature, or a step that was harder than it should be.</span></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/discussions" rel=noopener><b>Ask a question</b><span>Not sure it is a bug, or want to talk an idea through first.</span></a></div>
+  <div class="links"><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/issues/new?template=bug.yml" rel=noopener data-olcum="geri-bildirim-hata"><b>Report a problem</b><span>Something does not work the way this page says. The form asks for the version and the steps.</span></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/issues/new?template=idea.yml" rel=noopener data-olcum="geri-bildirim-oneri"><b>Suggest an idea</b><span>A missing feature, or a step that was harder than it should be.</span></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/discussions" rel=noopener data-olcum="geri-bildirim-soru"><b>Ask a question</b><span>Not sure it is a bug, or want to talk an idea through first.</span></a></div>
 </div></section>
 </main>
 
@@ -89,7 +100,8 @@ caused by: context deadline exceeded
   <a href="#feedback">Feedback</a>
   <a href="https://github.com/mmdemirbas/logmerge-go" rel="noopener">GitHub</a>
   <a href="https://mdemirbas.com/en/projects/logmerge/" rel="noopener">Muhammed Demirbaş</a>
-  <a href="https://mdemirbas.com/" rel="noopener">Other projects</a>
+  <a href="https://tools.mdemirbas.com/" rel="noopener">More tools</a>
+  <p class="privacy">On tools.mdemirbas.com visits are measured: the page, the site you came from, what you press, how far you scroll, load speed, script errors, your device, browser and language, and your approximate location (country, region, city). Nothing is stored on your device and your IP address is not kept. <a href="https://tools.mdemirbas.com/privacy/">What is recorded</a>.</p>
 </div></footer>
 </body>
 </html>
