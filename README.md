@@ -49,8 +49,17 @@ go install github.com/mmdemirbas/logmerge/cmd/logmerge@latest
 The module path is still `github.com/mmdemirbas/logmerge`; GitHub forwards it to this
 repository. `logmerge --version` confirms the install; a `go install` build reports `dev`.
 
-Pre-built binaries for Linux, macOS and Windows on amd64 and arm64 come with the first release
-on [GitHub Releases](https://github.com/mmdemirbas/logmerge-go/releases).
+Pre-built binaries are on [GitHub Releases](https://github.com/mmdemirbas/logmerge-go/releases):
+
+```bash
+# Linux (amd64)
+curl -L -o logmerge https://github.com/mmdemirbas/logmerge-go/releases/latest/download/logmerge-linux-amd64
+chmod +x logmerge
+
+# macOS (Apple Silicon)
+curl -L -o logmerge https://github.com/mmdemirbas/logmerge-go/releases/latest/download/logmerge-darwin-arm64
+chmod +x logmerge
+```
 
 ## What comes out
 
