@@ -32,8 +32,9 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
+  <a class="back" href="https://tools.mdemirbas.com/" data-olcum="tum-araclar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span class="long">All tools</span><span class="short">Tools</span></a>
   <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>LogMerge</a>
-  <nav><a href="#how" class="">How it works</a><a href="#install" class="">Install</a><a href="#flags" class="hide-sm">Flags</a><a class="gh" href="https://github.com/mmdemirbas/logmerge-go" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+  <nav><a href="#how" class="">How it works</a><a href="#install" class="">Install</a><a href="#flags" class="hide-sm">Flags</a><a class="gh" href="https://github.com/mmdemirbas/logmerge-go" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></nav>
 </div></header>
 
 <main>
@@ -58,12 +59,20 @@
   
 </div></section>
 <section id="install" data-olcum-bolum="install"><div class="wrap">
-  <div class="section-head"><h2>Install</h2><p class="release">No release yet: build it from source below.</p><p>From source with Go 1.26 or newer. Pre-built binaries come with the first release.</p></div>
-  <div class="install "><div><h3>From source, then a first run</h3><pre class="code"><code>go install github.com/mmdemirbas/logmerge/cmd/logmerge@latest
+  <div class="section-head"><h2>Install</h2><p class="release">Latest release: <a href="https://github.com/mmdemirbas/logmerge-go/releases/tag/v0.1.0" rel=noopener><b>0.1.0</b></a> &middot; 2026-11-29 &middot; GitHub Releases</p><p>A pre-built binary, or from source with Go 1.26 or newer.</p></div>
+  <div class="install two"><div><h3>Binary</h3><pre class="code"><code><span class="c"># Linux amd64</span>
+curl -L -o logmerge https://github.com/mmdemirbas/logmerge-go/releases/latest/download/logmerge-linux-amd64
+chmod +x logmerge
 
-logmerge ./logs -o merged.log        <span class="c"># everything under ./logs</span>
-logmerge -t -b /var/log/app1 /var/log/app2 | less
-logmerge --dry-run /var/log/myapp   <span class="c"># list what would be merged</span></code></pre><p class=note><code>-t</code> normalises timestamps, <code>-b</code> marks each switch between files. The module path is still <code>…/logmerge</code>; GitHub forwards it to this repository.</p></div></div>
+<span class="c"># macOS Apple Silicon</span>
+curl -L -o logmerge https://github.com/mmdemirbas/logmerge-go/releases/latest/download/logmerge-darwin-arm64
+chmod +x logmerge</code></pre><p class=note>Linux, macOS and Windows on amd64 and arm64, with <code>checksums.txt</code>, on <a href="https://github.com/mmdemirbas/logmerge-go/releases">GitHub Releases</a>.</p></div><div><h3>From source, then a first run</h3><pre class="code"><code>git clone https://github.com/mmdemirbas/logmerge-go.git
+cd logmerge-go
+go build ./cmd/logmerge
+
+./logmerge ./logs -o merged.log        <span class="c"># everything under ./logs</span>
+./logmerge -t -b /var/log/app1 /var/log/app2 | less
+./logmerge --dry-run /var/log/myapp   <span class="c"># list what would be merged</span></code></pre><p class=note><code>-t</code> normalises timestamps, <code>-b</code> marks each switch between files.</p></div></div>
 </div></section>
 <section id="output" data-olcum-bolum="output"><div class="wrap">
   <div class="section-head"><h2>What comes out</h2><p>Interleaved files, a header per block, and the stack trace kept under the line that produced it.</p></div>
@@ -85,7 +94,7 @@ caused by: context deadline exceeded
 
 <section id="more"><div class="wrap">
   <div class="section-head"><h2>Go deeper</h2></div>
-  <div class="links"><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go#readme" rel=noopener><b>README</b><span>The full manual: every flag, the YAML file, archive formats, development.</span><small>GitHub</small></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go" rel=noopener><b>Source</b><span>Go, no runtime dependencies; the vendored decompressors are the only third-party code.</span><small>MIT licence</small></a></div>
+  <div class="links"><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go#readme" rel=noopener><b>README</b><span>The full manual: every flag, the YAML file, archive formats, development.</span><small>GitHub</small></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go/releases" rel=noopener><b>Releases</b><span>Binaries for Linux, macOS and Windows on amd64 and arm64, with checksums.</span><small>GitHub Releases</small></a><a class="link-card" href="https://github.com/mmdemirbas/logmerge-go" rel=noopener><b>Source</b><span>Go, no runtime dependencies; the vendored decompressors are the only third-party code.</span><small>MIT licence</small></a></div>
 </div></section>
 
 <section id="feedback" data-olcum-bolum="feedback"><div class="wrap">
@@ -100,7 +109,7 @@ caused by: context deadline exceeded
   <a href="#feedback">Feedback</a>
   <a href="https://github.com/mmdemirbas/logmerge-go" rel="noopener">GitHub</a>
   <a href="https://mdemirbas.com/en/projects/logmerge/" rel="noopener">Muhammed Demirbaş</a>
-  <a href="https://tools.mdemirbas.com/" rel="noopener">More tools</a>
+  <a href="https://tools.mdemirbas.com/" rel="noopener">All tools</a>
   <p class="privacy">On tools.mdemirbas.com visits are measured: the page, the site you came from, what you press, how far you scroll, load speed, script errors, your device, browser and language, and your approximate location (country, region, city). Nothing is stored on your device and your IP address is not kept. <a href="https://tools.mdemirbas.com/privacy/">What is recorded</a>.</p>
 </div></footer>
 </body>
