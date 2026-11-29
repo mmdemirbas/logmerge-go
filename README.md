@@ -40,15 +40,13 @@ logmerge -t -b /var/log/app1 /var/log/app2 | less   # normalised timestamps, fil
 
 ## Install
 
-From source, with Go 1.26 or newer:
+With Go 1.26 or newer:
 
 ```bash
-git clone https://github.com/mmdemirbas/logmerge-go.git
-cd logmerge-go
-go build ./cmd/logmerge
+go install github.com/mmdemirbas/logmerge-go/cmd/logmerge@latest
 ```
 
-`./logmerge --version` confirms the build; a plain `go build` reports `dev`.
+A `go install` build reports its version as `dev`; the release binaries report their tag.
 
 Pre-built binaries are on [GitHub Releases](https://github.com/mmdemirbas/logmerge-go/releases):
 

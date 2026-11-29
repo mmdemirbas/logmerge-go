@@ -59,20 +59,18 @@
   
 </div></section>
 <section id="install" data-olcum-bolum="install"><div class="wrap">
-  <div class="section-head"><h2>Install</h2><p class="release">Latest release: <a href="https://github.com/mmdemirbas/logmerge-go/releases/tag/v0.1.0" rel=noopener><b>0.1.0</b></a> &middot; 2026-11-29 &middot; GitHub Releases</p><p>A pre-built binary, or from source with Go 1.26 or newer.</p></div>
+  <div class="section-head"><h2>Install</h2><p class="release">Latest release: <a href="https://github.com/mmdemirbas/logmerge-go/releases/tag/v0.1.1" rel=noopener><b>0.1.1</b></a> &middot; 2026-11-29 &middot; GitHub Releases</p><p>A pre-built binary, or from source with Go 1.26 or newer.</p></div>
   <div class="install two"><div><h3>Binary</h3><pre class="code"><code><span class="c"># Linux amd64</span>
 curl -L -o logmerge https://github.com/mmdemirbas/logmerge-go/releases/latest/download/logmerge-linux-amd64
 chmod +x logmerge
 
 <span class="c"># macOS Apple Silicon</span>
 curl -L -o logmerge https://github.com/mmdemirbas/logmerge-go/releases/latest/download/logmerge-darwin-arm64
-chmod +x logmerge</code></pre><p class=note>Linux, macOS and Windows on amd64 and arm64, with <code>checksums.txt</code>, on <a href="https://github.com/mmdemirbas/logmerge-go/releases">GitHub Releases</a>.</p></div><div><h3>From source, then a first run</h3><pre class="code"><code>git clone https://github.com/mmdemirbas/logmerge-go.git
-cd logmerge-go
-go build ./cmd/logmerge
+chmod +x logmerge</code></pre><p class=note>Linux, macOS and Windows on amd64 and arm64, with <code>checksums.txt</code>, on <a href="https://github.com/mmdemirbas/logmerge-go/releases">GitHub Releases</a>.</p></div><div><h3>With Go, then a first run</h3><pre class="code"><code>go install github.com/mmdemirbas/logmerge-go/cmd/logmerge@latest
 
-./logmerge ./logs -o merged.log        <span class="c"># everything under ./logs</span>
-./logmerge -t -b /var/log/app1 /var/log/app2 | less
-./logmerge --dry-run /var/log/myapp   <span class="c"># list what would be merged</span></code></pre><p class=note><code>-t</code> normalises timestamps, <code>-b</code> marks each switch between files.</p></div></div>
+logmerge ./logs -o merged.log        <span class="c"># everything under ./logs</span>
+logmerge -t -b /var/log/app1 /var/log/app2 | less
+logmerge --dry-run /var/log/myapp   <span class="c"># list what would be merged</span></code></pre><p class=note><code>-t</code> normalises timestamps, <code>-b</code> marks each switch between files.</p></div></div>
 </div></section>
 <section id="output" data-olcum-bolum="output"><div class="wrap">
   <div class="section-head"><h2>What comes out</h2><p>Interleaved files, a header per block, and the stack trace kept under the line that produced it.</p></div>
