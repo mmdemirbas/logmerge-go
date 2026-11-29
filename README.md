@@ -43,11 +43,12 @@ logmerge -t -b /var/log/app1 /var/log/app2 | less   # normalised timestamps, fil
 From source, with Go 1.26 or newer:
 
 ```bash
-go install github.com/mmdemirbas/logmerge/cmd/logmerge@latest
+git clone https://github.com/mmdemirbas/logmerge-go.git
+cd logmerge-go
+go build ./cmd/logmerge
 ```
 
-The module path is still `github.com/mmdemirbas/logmerge`; GitHub forwards it to this
-repository. `logmerge --version` confirms the install; a `go install` build reports `dev`.
+`./logmerge --version` confirms the build; a plain `go build` reports `dev`.
 
 Pre-built binaries are on [GitHub Releases](https://github.com/mmdemirbas/logmerge-go/releases):
 
