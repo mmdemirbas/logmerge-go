@@ -7,9 +7,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/mmdemirbas/logmerge/internal/container"
-	"github.com/mmdemirbas/logmerge/internal/logtime"
-	"github.com/mmdemirbas/logmerge/internal/metrics"
+	"github.com/mmdemirbas/logmerge-go/internal/container"
+	"github.com/mmdemirbas/logmerge-go/internal/logtime"
+	"github.com/mmdemirbas/logmerge-go/internal/metrics"
 )
 
 var newline = []byte{'\n'}

@@ -4,7 +4,7 @@ Contributions are welcome. Here's how to get started.
 
 ## Reporting issues
 
-Open a [GitHub issue](https://github.com/mmdemirbas/logmerge/issues) with:
+Open a [GitHub issue](https://github.com/mmdemirbas/logmerge-go/issues) with:
 - What you expected to happen
 - What actually happened
 - A minimal input that reproduces the problem (a few log lines is ideal)

@@ -30,7 +30,7 @@ jobs:
       - name: Build binaries
         env:
           VERSION: ${{ steps.version.outputs.VERSION }}
-          LDFLAGS: -s -w -X github.com/mmdemirbas/logmerge/internal/cli.Version=${{ steps.version.outputs.VERSION }}
+          LDFLAGS: -s -w -X github.com/mmdemirbas/logmerge-go/internal/cli.Version=${{ steps.version.outputs.VERSION }}
           CGO_ENABLED: '0'
         run: |
           mkdir -p dist

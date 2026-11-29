@@ -3,7 +3,7 @@ package logtime_test
 import (
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/logtime"
+	. "github.com/mmdemirbas/logmerge-go/internal/logtime"
 )
 
 func TestNewTimestampAndString(t *testing.T) {

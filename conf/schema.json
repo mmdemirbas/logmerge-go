@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/mmdemirbas/logmerge/conf/schema.json",
+  "$id": "https://github.com/mmdemirbas/logmerge-go/conf/schema.json",
   "title": "logmerge configuration",
   "description": "Configuration file schema for logmerge, a high-performance sequential log aggregator.",
   "type": "object",

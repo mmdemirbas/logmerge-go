@@ -3,8 +3,8 @@ package loglevel_test
 import (
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/loglevel"
-	"github.com/mmdemirbas/logmerge/internal/testutil"
+	. "github.com/mmdemirbas/logmerge-go/internal/loglevel"
+	"github.com/mmdemirbas/logmerge-go/internal/testutil"
 )
 
 func TestParseLevel(t *testing.T) {

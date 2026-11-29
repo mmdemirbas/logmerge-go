@@ -5,11 +5,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/cli"
-	"github.com/mmdemirbas/logmerge/internal/core"
-	"github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/logtime"
-	"github.com/mmdemirbas/logmerge/internal/metrics"
+	. "github.com/mmdemirbas/logmerge-go/internal/cli"
+	"github.com/mmdemirbas/logmerge-go/internal/core"
+	"github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/logtime"
+	"github.com/mmdemirbas/logmerge-go/internal/metrics"
 )
 
 func TestHydrationPipelineCLIOverridesYAML(t *testing.T) {

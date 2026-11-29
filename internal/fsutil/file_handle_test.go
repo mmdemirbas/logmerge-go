@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	. "github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/metrics"
-	"github.com/mmdemirbas/logmerge/internal/testutil"
+	. "github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/metrics"
+	"github.com/mmdemirbas/logmerge-go/internal/testutil"
 )
 
 func newMemFile(name, content string) VirtualFile {

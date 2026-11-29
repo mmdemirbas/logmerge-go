@@ -14,7 +14,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/mmdemirbas/logmerge/internal/metrics"
+	"github.com/mmdemirbas/logmerge-go/internal/metrics"
 	"github.com/ulikunitz/xz"
 )
 

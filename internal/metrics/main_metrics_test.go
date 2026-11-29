@@ -3,8 +3,8 @@ package metrics_test
 import (
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/metrics"
-	"github.com/mmdemirbas/logmerge/internal/testutil"
+	. "github.com/mmdemirbas/logmerge-go/internal/metrics"
+	"github.com/mmdemirbas/logmerge-go/internal/testutil"
 )
 
 func TestMetricsTree_StartStop(t *testing.T) {

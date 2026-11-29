@@ -3,9 +3,9 @@ package core_test
 import (
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/core"
-	"github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/logtime"
+	. "github.com/mmdemirbas/logmerge-go/internal/core"
+	"github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/logtime"
 )
 
 func TestMinHeap(t *testing.T) {

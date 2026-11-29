@@ -1,8 +1,8 @@
 package core
 
 import (
-	"github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/logtime"
+	"github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/logtime"
 )
 
 type heapEntry struct {

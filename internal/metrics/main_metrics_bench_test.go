@@ -3,7 +3,7 @@ package metrics_test
 import (
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/metrics"
+	. "github.com/mmdemirbas/logmerge-go/internal/metrics"
 )
 
 func BenchmarkUpdateBucketCount_SmallValue(b *testing.B) {

@@ -10,7 +10,7 @@ vars:
   TRACE_FILE: trace.out
   VERSION:
     sh: git describe --tags --always --dirty 2>/dev/null || echo dev
-  LDFLAGS: -s -w -X github.com/mmdemirbas/logmerge/internal/cli.Version={{.VERSION}}
+  LDFLAGS: -s -w -X github.com/mmdemirbas/logmerge-go/internal/cli.Version={{.VERSION}}
 
 env:
   # Statically link binaries globally

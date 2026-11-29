@@ -3,8 +3,8 @@ package fsutil_test
 import (
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/testutil"
+	. "github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/testutil"
 )
 
 func TestGetAliasPatternMatching(t *testing.T) {

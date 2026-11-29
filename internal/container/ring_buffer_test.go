@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/container"
-	"github.com/mmdemirbas/logmerge/internal/testutil"
+	. "github.com/mmdemirbas/logmerge-go/internal/container"
+	"github.com/mmdemirbas/logmerge-go/internal/testutil"
 )
 
 func TestRingBuffer(t *testing.T) {

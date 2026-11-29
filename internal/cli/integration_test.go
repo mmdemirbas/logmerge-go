@@ -18,7 +18,7 @@ func buildBinary(t *testing.T) string {
 		binName = "logmerge.exe"
 	}
 	binPath := filepath.Join(t.TempDir(), binName)
-	cmd := exec.Command("go", "build", "-o", binPath, "github.com/mmdemirbas/logmerge/cmd/logmerge")
+	cmd := exec.Command("go", "build", "-o", binPath, "github.com/mmdemirbas/logmerge-go/cmd/logmerge")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("failed to build binary: %v\n%s", err, out)

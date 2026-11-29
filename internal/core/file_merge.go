@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/loglevel"
-	"github.com/mmdemirbas/logmerge/internal/logtime"
-	"github.com/mmdemirbas/logmerge/internal/metrics"
+	"github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/loglevel"
+	"github.com/mmdemirbas/logmerge-go/internal/logtime"
+	"github.com/mmdemirbas/logmerge-go/internal/metrics"
 )
 
 type MergeConfig struct {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	. "github.com/mmdemirbas/logmerge/internal/logtime"
-	"github.com/mmdemirbas/logmerge/internal/testutil"
+	. "github.com/mmdemirbas/logmerge-go/internal/logtime"
+	"github.com/mmdemirbas/logmerge-go/internal/testutil"
 )
 
 func TestParseTimestamp(t *testing.T) {

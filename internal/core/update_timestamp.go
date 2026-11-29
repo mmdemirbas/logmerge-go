@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/mmdemirbas/logmerge/internal/fsutil"
-	"github.com/mmdemirbas/logmerge/internal/loglevel"
-	"github.com/mmdemirbas/logmerge/internal/logtime"
+	"github.com/mmdemirbas/logmerge-go/internal/fsutil"
+	"github.com/mmdemirbas/logmerge-go/internal/loglevel"
+	"github.com/mmdemirbas/logmerge-go/internal/logtime"
 )
 
 // UpdateTimestamp reads the next line's prefix from file's buffer and parses

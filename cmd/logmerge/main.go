@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mmdemirbas/logmerge/internal/cli"
+	"github.com/mmdemirbas/logmerge-go/internal/cli"
 )
 
 func main() {

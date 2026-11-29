@@ -1,4 +1,4 @@
-module github.com/mmdemirbas/logmerge
+module github.com/mmdemirbas/logmerge-go
 
 go 1.26.1
 
